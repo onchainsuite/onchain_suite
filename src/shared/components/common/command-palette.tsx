@@ -27,7 +27,6 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
-
 import { PRIVATE_ROUTES } from "@/config/app-routes";
 
 interface CommandPaletteProps {

@@ -22,7 +22,7 @@ export const DashboardLayoutContent = ({
         currentPage={currentPage}
         setOpen={setOpenPalette}
       />
-      <div className="flex-1 overflow-auto">{children}</div>
+      <div className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">{children}</div>
       <CommandPalette open={openPalette} setOpen={setOpenPalette} />
     </SidebarInset>
   );

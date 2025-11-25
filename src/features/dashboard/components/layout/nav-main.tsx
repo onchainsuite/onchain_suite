@@ -1,81 +1,69 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { ChevronRight, type LucideIcon } from "lucide-react";
 
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/ui/collapsible";
+} from "@/components/ui/collapsible";
 import {
   SidebarGroup,
+  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from "@/ui/sidebar";
-import { dashboardRoutes } from "@/config/routes";
+} from "@/components/ui/sidebar";
 
-import type { NavItem } from "@/types/ui";
-
-export function NavMain({ items }: { items: NavItem[] }) {
-  const pathname = usePathname();
-  const { push } = useRouter();
-
+export function NavMain({
+  items,
+}: {
+  items: {
+    title: string;
+    url: string;
+    icon?: LucideIcon;
+    isActive?: boolean;
+    items?: {
+      title: string;
+      url: string;
+    }[];
+  }[];
+}) {
   return (
     <SidebarGroup>
+      <SidebarGroupLabel>Platform</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
-            key={item.label}
-            defaultOpen
-            className="group/collapsible mt-2"
+            key={item.title}
+            asChild
+            defaultOpen={item.isActive}
+            className="group/collapsible"
           >
             <SidebarMenuItem>
               <CollapsibleTrigger asChild>
-                <SidebarMenuButton
-                  isActive={
-                    pathname === item.href ||
-                    (pathname.startsWith(item.href) &&
-                      item.href !== dashboardRoutes.home)
-                  }
-                  tooltip={item.label}
-                  onClick={() => push(item.href)}
-                  className="cursor-pointer"
-                >
-                  <item.icon className="mr-2 h-4 w-4" />
-                  {item.label}
-                  {item.submenu && (
-                    <ChevronDown className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
-                  )}
+                <SidebarMenuButton tooltip={item.title}>
+                  {item.icon && <item.icon />}
+                  <span>{item.title}</span>
+                  <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                 </SidebarMenuButton>
               </CollapsibleTrigger>
-              {item.submenu && (
-                <CollapsibleContent className="overflow-hidden transition-all duration-200 ease-in-out">
-                  <SidebarMenuSub>
-                    {item.submenu.map((subItem) => (
-                      <SidebarMenuSubItem key={subItem.label} className="mt-2">
-                        <SidebarMenuSubButton
-                          asChild
-                          isActive={
-                            pathname === subItem.href ||
-                            (pathname.startsWith(subItem.href) &&
-                              subItem.href !== dashboardRoutes.home)
-                          }
-                        >
-                          <a href={subItem.href}>
-                            <subItem.icon className="mr-2 h-4 w-4" />
-                            {subItem.label}
-                          </a>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                </CollapsibleContent>
-              )}
+              <CollapsibleContent>
+                <SidebarMenuSub>
+                  {item.items?.map((subItem) => (
+                    <SidebarMenuSubItem key={subItem.title}>
+                      <SidebarMenuSubButton asChild>
+                        <a href={subItem.url}>
+                          <span>{subItem.title}</span>
+                        </a>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  ))}
+                </SidebarMenuSub>
+              </CollapsibleContent>
             </SidebarMenuItem>
           </Collapsible>
         ))}

@@ -29,6 +29,7 @@
       "@/hooks/*": ["./src/shared/hooks/*"],
       "@/utils/*": ["./src/shared/utils/*"],
       "@/types/*": ["./src/shared/types/*"],
+      "@/config/*": ["./src/shared/config/*"],
       "@/shared/*": ["./src/shared/*"],
       "@/dashboard/*": ["./src/features/dashboard/*"],
       "@/campaigns/*": ["./src/features/campaigns/*"]
