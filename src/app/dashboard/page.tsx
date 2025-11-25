@@ -1,4 +1,5 @@
 import { AppSidebar } from "@/components/app-sidebar";
+import { CommandBar, GetStartedSection } from "@/dashboard/components/new-user";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -38,12 +39,28 @@ export default function Page() {
           </div>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-          <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div className="bg-muted/50 aspect-video rounded-xl" />
-            <div className="bg-muted/50 aspect-video rounded-xl" />
-            <div className="bg-muted/50 aspect-video rounded-xl" />
-          </div>
-          <div className="bg-muted/50 min-h-screen flex-1 rounded-xl md:min-h-min" />
+          <main className="flex-1 pb-4 md:pb-8">
+            {/* Gradient Banner */}
+            <div className="relative overflow-hidden rounded-xl bg-linear-to-r from-primary/10 via-secondary/10 to-accent/10 px-4 py-8 text-center md:rounded-2xl md:px-6 md:py-12">
+              <div className="mx-auto max-w-4xl">
+                <h1 className="text-balance text-2xl font-semibold tracking-tight text-foreground md:text-4xl">
+                  Good evening, Mujeeb!
+                </h1>
+                <p className="mt-2 text-sm text-muted-foreground md:text-base">
+                  Time to focus on what matters most
+                </p>
+              </div>
+            </div>
+
+            {/* Main Content */}
+            <div className="mx-auto space-y-10 max-w-6xl px-3 py-6 md:px-6 md:py-8">
+              {/* Command Bar */}
+              <CommandBar />
+
+              {/* Get Started Section */}
+              <GetStartedSection />
+            </div>
+          </main>
         </div>
       </SidebarInset>
     </SidebarProvider>
