@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import type { EmojiClickData } from "emoji-picker-react";
+import { Theme, type EmojiClickData } from "emoji-picker-react";
 import { Smile, Hash } from "lucide-react";
 import { Input } from "@/ui/input";
 import { Button } from "@/ui/button";
@@ -73,6 +73,8 @@ export function SubjectLineInput({ value, onChange }: SubjectLineInputProps) {
               autoFocusSearch={false}
               width={320}
               height={400}
+              lazyLoadEmojis={true}
+              theme={Theme.AUTO}
               searchPlaceHolder="Search emojis..."
               previewConfig={{ showPreview: false }}
             />
