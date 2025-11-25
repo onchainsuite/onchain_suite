@@ -30,4 +30,4 @@ export const campaignFormSchema = z.object({
   timezone: z.string().default("UTC"),
 });
 
-export type CampaignFormData = z.infer<typeof campaignFormSchema>;
+export type CampaignFormData = z.input<typeof campaignFormSchema>;
