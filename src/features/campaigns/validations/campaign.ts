@@ -1,4 +1,4 @@
-import { z } from "zod"
+import z from "zod";
 
 export const campaignFormSchema = z.object({
   // Step 1: Campaign Details
@@ -16,15 +16,18 @@ export const campaignFormSchema = z.object({
   emailSubject: z.string().min(1, "Subject line is required"),
   previewText: z.string().optional(),
   senderName: z.string().min(1, "Sender name is required"),
-  senderEmail: z.string().email("Please enter a valid email address"),
+  senderEmail: z.email("Please enter a valid email address"),
   useReplyTo: z.boolean().default(true),
-  replyToEmail: z.string().email("Please enter a valid email address").optional().or(z.literal("")),
+  replyToEmail: z
+    .email("Please enter a valid email address")
+    .optional()
+    .or(z.literal("")),
 
   // Step 4: Schedule
   sendOption: z.enum(["now", "schedule"]),
   scheduleDate: z.date().optional(),
   scheduleTime: z.string().optional(),
   timezone: z.string().default("UTC"),
-})
+});
 
-export type CampaignFormData = z.infer<typeof campaignFormSchema>
+export type CampaignFormData = z.infer<typeof campaignFormSchema>;
