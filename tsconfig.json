@@ -13,13 +13,24 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "baseUrl": ".",
     "plugins": [
       {
         "name": "next"
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@/components/*": ["./src/shared/components/*"],
+      "@/ui/*": ["./src/shared/components/ui/*"],
+      "@/lib/*": ["./src/lib/*"],
+      "@/website/*": ["./src/features/website/*"],
+      "@/providers/*": ["./src/shared/providers/*"],
+      "@/hooks/*": ["./src/shared/hooks/*"],
+      "@/utils/*": ["./src/shared/utils/*"],
+      "@/types/*": ["./src/shared/types/*"],
+      "@/shared/*": ["./src/shared/*"],
+      "@/dashboard/*": ["./src/features/dashboard/*"],
     }
   },
   "include": [
